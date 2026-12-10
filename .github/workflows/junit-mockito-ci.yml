@@ -1,0 +1,56 @@
+name: Library Catalog JUnit 5 & Mockito CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+env:
+  SPRING_APP_NAME: library-catalog-service
+  SERVER_PORT: "8080"
+  LIBRARY_PERSISTENCE_MODE: in-memory
+  LIBRARY_MAX_BORROW_LIMIT: "5"
+  LIBRARY_MAX_BATCH_SCAN_SIZE: "500"
+  LIBRARY_MAX_PAGE_SIZE: "100"
+  LIBRARY_DEFAULT_PAGE_SIZE: "20"
+  LIBRARY_MAX_QUERY_LENGTH: "120"
+  LIBRARY_STRICT_TYPE_CHECK: "true"
+  LIBRARY_DAILY_FINE_AMOUNT: "0.50"
+  LIBRARY_GRACE_PERIOD_DAYS: "14"
+  LIBRARY_MAX_FINE_AMOUNT: "50.00"
+  LIBRARY_CATALOG_DB_URL: jdbc:postgresql://localhost:5432/library_catalog_ci
+  LIBRARY_CATALOG_DB_USER: ci_reader
+  LIBRARY_CATALOG_DB_PASSWORD: ""
+  LIBRARY_CATALOG_DB_DRIVER: org.postgresql.Driver
+  LIBRARY_SQL_INIT_MODE: never
+  ROOT_LOG_LEVEL: INFO
+  LIBRARY_LOG_LEVEL: INFO
+  SPRING_LOG_LEVEL: WARN
+
+jobs:
+  junit-mockito-test:
+    name: Build & Run JUnit 5 + Mockito Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+          cache: maven
+
+      - name: Run Maven JUnit 5 & Mockito unit tests
+        run: mvn -B clean test
+
+      - name: Upload Surefire test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/**/*.xml
+          if-no-files-found: warn

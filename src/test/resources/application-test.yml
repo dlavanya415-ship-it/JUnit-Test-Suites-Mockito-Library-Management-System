@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${LIBRARY_CATALOG_DB_URL:jdbc:h2:mem:library_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1}
+    username: ${LIBRARY_CATALOG_DB_USER:sa}
+    password: ${LIBRARY_CATALOG_DB_PASSWORD:}
+    driver-class-name: ${LIBRARY_CATALOG_DB_DRIVER:org.h2.Driver}
+  sql:
+    init:
+      mode: ${LIBRARY_SQL_INIT_MODE:never}
+
+library:
+  persistence:
+    mode: ${LIBRARY_PERSISTENCE_MODE:in-memory}
+  catalog:
+    max-borrow-limit: ${LIBRARY_MAX_BORROW_LIMIT:5}
+    max-batch-scan-size: ${LIBRARY_MAX_BATCH_SCAN_SIZE:500}
+    max-page-size: ${LIBRARY_MAX_PAGE_SIZE:100}
+    default-page-size: ${LIBRARY_DEFAULT_PAGE_SIZE:20}
+    max-query-length: ${LIBRARY_MAX_QUERY_LENGTH:120}
+    strict-runtime-type-check: ${LIBRARY_STRICT_TYPE_CHECK:true}
+    daily-fine-amount: ${LIBRARY_DAILY_FINE_AMOUNT:0.50}
+    grace-period-days: ${LIBRARY_GRACE_PERIOD_DAYS:14}
+    max-fine-amount: ${LIBRARY_MAX_FINE_AMOUNT:50.00}
+
+logging:
+  level:
+    com.library.catalog: ${LIBRARY_LOG_LEVEL:INFO}

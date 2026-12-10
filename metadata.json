@@ -1,0 +1,6 @@
+{
+  "name": "Library Catalog Resilience & Test Suite",
+  "description": "Level 8 JUnit 5 and Mockito test suite, resilient Spring Boot LibraryCatalogService layer, externalized configuration, and interactive resilience workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
